@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Amazon Q Developer | Base de Slides</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<!-- Header / Brand & Camera Ring -->
+	<header class="cf-header">
+		<img src="kubernetes.png" alt="Amazon Q Developer" class="brand-logo" />
+		
+		<div class="camera-area" aria-hidden="true">
+			<div class="camera-ring">
+				<div class="ring ring-1"></div>
+				<div class="ring ring-2"></div>
+				<div class="ring ring-3"></div>
+				<div class="ring ring-4"></div>
+				<div class="camera-center"></div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Main / Slides -->
+	<main class="main">
+		<div class="slides" id="slides">
+			<!-- Slide 1: O que é Kubernetes -->
+			<section class="slide active">
+				<h2>Orquestrador de Containers</h2>
+				<br>
+				<ul>
+					<li>Plataforma para automação de deployment, scaling e gestão de containers</li>
+					<li>Abstrai a infraestrutura subjacente (servidores, rede, storage)</li>
+					<li>Declarativo: você define o estado desejado, K8s mantém</li>
+					<li>Extensível e portável entre clouds e on-premises</li>
+				</ul>
+			</section>
+
+			<!-- Slide 2: Control Plane - Cérebro do Cluster -->
+			<section class="slide">
+				<h2>Control Plane</h2>
+				<ul>
+					<li><strong>API Server:</strong> Interface principal do cluster</li>
+					<li><strong>etcd:</strong> Banco chave-valor que armazena estado do cluster</li>
+					<li><strong>Scheduler:</strong> Decide onde executar novos pods</li>
+					<li><strong>Controller Manager:</strong> Monitora e corrige o estado</li>
+					<li><strong>kubelet:</strong> Agente nos nós que executa containers</li>
+				</ul>
+			</section>
+
+			<!-- Slide 3: Objetos Fundamentais -->
+			<section class="slide">
+				<h2>Objetos Fundamentais</h2>
+				<ul>
+					<li><strong>Pod:</strong> Menor unidade deployável (1+ containers)</li>
+					<li><strong>Service:</strong> Abstração para acesso aos pods</li>
+					<li><strong>Deployment:</strong> Gerencia réplicas e updates</li>
+					<li><strong>ConfigMap/Secret:</strong> Configurações e credenciais</li>
+					<li><strong>Namespace:</strong> Isolamento lógico de recursos</li>
+				</ul>
+			</section>
+
+			<!-- Slide 4: Manifestos YAML -->
+			<section class="slide">
+				<h2>Manifestos YAML</h2>
+				<ul>
+					<li><strong>Declarativos:</strong> Descrevem o estado desejado</li>
+					<li><strong>apiVersion:</strong> Versão da API do objeto</li>
+					<li><strong>kind:</strong> Tipo do objeto (Pod, Service, Deployment...)</li>
+					<li><strong>metadata:</strong> Nome, labels, annotations</li>
+					<li><strong>spec:</strong> Especificação do comportamento desejado</li>
+				</ul>
+			</section>
+
+			<!-- Slide 5: KIND - Kubernetes in Docker -->
+			<section class="slide">
+				<h2>KIND - Desenvolvimento Local</h2>
+				<ul>
+					<li><strong>Kubernetes in Docker:</strong> Cluster local usando containers</li>
+					<li><strong>Mesma experiência:</strong> APIs e manifestos idênticos ao EKS/GKE</li>
+					<li><strong>Desenvolvimento:</strong> Teste de aplicações K8s localmente</li>
+					<li><strong>Portabilidade:</strong> YAML funcionará igual em produção</li>
+					<li><strong>k9s:</strong> Interface terminal amigável para gerenciar cluster</li>
+				</ul>
+			</section>
+
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer class="cf-footer">
+		<div class="footer-text">Instrutor: <strong>Marlon Anesi</strong> </div>
+	</footer>
+
+	<script>
+		// Navegação por clique em qualquer região e por teclado
+		(function () {
+			const slides = Array.from(document.querySelectorAll('.slide'));
+			let current = 0;
+
+			function show(n) {
+				slides[current].classList.remove('active');
+				current = (n + slides.length) % slides.length;
+				slides[current].classList.add('active');
+			}
+
+			function next() { show(current + 1); }
+			function prev() { show(current - 1); }
+
+			document.addEventListener('click', next);
+
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'ArrowRight' || e.key === ' ') next();
+				if (e.key === 'ArrowLeft') prev();
+			});
+
+			// Garantir primeiro slide visível
+			show(0);
+		})();
+	</script>
+</body>
+</html>

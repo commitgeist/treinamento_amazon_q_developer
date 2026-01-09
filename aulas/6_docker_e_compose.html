@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Amazon Q Developer | Base de Slides</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<!-- Header / Brand & Camera Ring -->
+	<header class="cf-header">
+		<img src="docker.png" alt="Amazon Q Developer" class="brand-logo" />
+		
+		<div class="camera-area" aria-hidden="true">
+			<div class="camera-ring">
+				<div class="ring ring-1"></div>
+				<div class="ring ring-2"></div>
+				<div class="ring ring-3"></div>
+				<div class="ring ring-4"></div>
+				<div class="camera-center"></div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Main / Slides -->
+	<main class="main">
+		<div class="slides" id="slides">
+			<!-- Slide 1: O que é Docker -->
+			<section class="slide active">
+
+				<h2>Containerização de Aplicações</h2>
+				<br>
+				<ul>
+					<li>Plataforma para empacotamento de aplicações em containers</li>
+					<li>Isolamento leve usando namespaces e cgroups do Linux</li>
+					<li>Portabilidade: "funciona na minha máquina" se torna realidade</li>
+					<li>Consistência entre desenvolvimento, teste e produção</li>
+				</ul>
+			</section>
+
+			<!-- Slide 2: Conceitos Fundamentais -->
+			<section class="slide">
+				<h2>Conceitos Fundamentais</h2>
+				<ul>
+					<li><strong>Imagem:</strong> Template imutável com aplicação e dependências</li>
+					<li><strong>Container:</strong> Instância em execução de uma imagem</li>
+					<li><strong>Dockerfile:</strong> Receita para construir imagens</li>
+					<li><strong>Registry:</strong> Repositório de imagens (Docker Hub, ECR)</li>
+					<li><strong>Volume:</strong> Persistência de dados entre containers</li>
+				</ul>
+			</section>
+
+			<!-- Slide 3: Vantagens da Containerização -->
+			<section class="slide">
+				<h2>Vantagens da Containerização</h2>
+				<ul>
+					<li><strong>Eficiência:</strong> Menor overhead que VMs tradicionais</li>
+					<li><strong>Escalabilidade:</strong> Start rápido e uso otimizado de recursos</li>
+					<li><strong>Isolamento:</strong> Aplicações isoladas no mesmo host</li>
+					<li><strong>DevOps:</strong> CI/CD simplificado e deploys consistentes</li>
+					<li><strong>Microserviços:</strong> Arquiteturas distribuídas facilitadas</li>
+				</ul>
+			</section>
+
+			<!-- Slide 4: Docker na Prática -->
+			<section class="slide">
+				<h2>Docker na Prática</h2>
+				<ul>
+					<li><strong>Build:</strong> <code>docker build -t app:latest .</code></li>
+					<li><strong>Run:</strong> <code>docker run -p 8080:80 app:latest</code></li>
+					<li><strong>Logs:</strong> <code>docker logs container_name</code></li>
+					<li><strong>Shell:</strong> <code>docker exec -it container_name bash</code></li>
+					<li><strong>Networks:</strong> Comunicação entre containers</li>
+				</ul>
+			</section>
+
+			<!-- Slide 5: Docker Compose - Orquestração -->
+			<section class="slide">
+				<h2>Docker Compose</h2>
+				<h3>Orquestração Multi-Container</h3>
+				<ul>
+					<li><strong>Definição:</strong> Arquivo YAML para aplicações multi-serviço</li>
+					<li><strong>Facilita:</strong> Bancos, APIs, frontends, caches em conjunto</li>
+					<li><strong>Comandos:</strong> <code>docker compose up -d</code></li>
+					<li><strong>Networking:</strong> Rede automática entre serviços</li>
+					<li><strong>Volumes:</strong> Persistência e compartilhamento de dados</li>
+				</ul>
+			</section>
+
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer class="cf-footer">
+		<div class="footer-text">Instrutor: <strong>Marlon Anesi</strong> </div>
+	</footer>
+
+	<script>
+		// Navegação por clique em qualquer região e por teclado
+		(function () {
+			const slides = Array.from(document.querySelectorAll('.slide'));
+			let current = 0;
+
+			function show(n) {
+				slides[current].classList.remove('active');
+				current = (n + slides.length) % slides.length;
+				slides[current].classList.add('active');
+			}
+
+			function next() { show(current + 1); }
+			function prev() { show(current - 1); }
+
+			document.addEventListener('click', next);
+
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'ArrowRight' || e.key === ' ') next();
+				if (e.key === 'ArrowLeft') prev();
+			});
+
+			// Garantir primeiro slide visível
+			show(0);
+		})();
+	</script>
+</body>
+</html>

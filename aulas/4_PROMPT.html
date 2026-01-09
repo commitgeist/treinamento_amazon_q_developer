@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Amazon Q Developer | Base de Slides</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<!-- Header / Brand & Camera Ring -->
+	<header class="cf-header">
+		<img src="q.png" alt="Amazon Q Developer" class="brand-logo" />
+		
+		<div class="camera-area" aria-hidden="true">
+			<div class="camera-ring">
+				<div class="ring ring-1"></div>
+				<div class="ring ring-2"></div>
+				<div class="ring ring-3"></div>
+				<div class="ring ring-4"></div>
+				<div class="camera-center"></div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Main / Slides -->
+	<main class="main">
+		<div class="slides" id="slides">
+			<!-- Slide 1: Tom e a metodologia PROMPT -->
+			<section class="slide active">
+				<h1>PROMPT — Método</h1>
+				<br><Br>
+				<ul>
+					<li>Tom importa: ajustamos linguagem conforme a pessoa e objetivo</li>
+					<li>Com IA é igual: clareza + contexto = respostas melhores</li>
+					<li>Usaremos o acrônimo PROMPT para estruturar pedidos</li>
+				</ul>
+			</section>
+
+			<!-- Slide 2: P — Persona -->
+			<section class="slide">
+				<h2>P — Persona</h2>
+				<ul>
+					<li>Quem você é no cenário (ex.: dev backend sênior em Node.js)</li>
+					<li>Ex.: “Sou engenheiro SRE focado em observabilidade”</li>
+					<li>Ajuda o modelo a calibrar vocabulário e profundidade</li>
+				</ul>
+			</section>
+
+			<!-- Slide 3: R — Role/Rule -->
+			<section class="slide">
+				<h2>R — Role/Rule</h2>
+				<ul>
+					<li>Defina papel e regras do assistente (ex.: “atuar como code reviewer”)</li>
+					<li>Regras: “cite arquivos, evite suposições, peça dados faltantes”</li>
+					<li>Reduz alucinações e mantém padrão de qualidade</li>
+				</ul>
+			</section>
+
+			<!-- Slide 4: O — Objective -->
+			<section class="slide">
+				<h2>O — Objective</h2>
+				<ul>
+					<li>Qual é o resultado esperado? (ex.: “gerar testes unitários para X”)</li>
+					<li>Defina escopo e critérios de aceite</li>
+					<li>Objetivo claro = resposta focada</li>
+				</ul>
+			</section>
+
+			<!-- Slide 5: M — Method -->
+			<section class="slide">
+				<h2>M — Method</h2>
+				<ul>
+					<li>Como fazer: passos, frameworks, restrições</li>
+					<li>Ex.: “use TDD”, “aplique Clean Architecture”, “cite referências”</li>
+					<li>Direciona o raciocínio e o formato da resposta</li>
+				</ul>
+			</section>
+
+			<!-- Slide 6: P — Parameters -->
+			<section class="slide">
+				<h2>P — Parameters</h2>
+				<ul>
+					<li>Limites e preferências: idioma, tamanho, tecnologias</li>
+					<li>Ex.: “responda em PT-BR”, “<= 10 linhas”, “Node 20 + Jest”</li>
+					<li>Menos ambiguidades, mais velocidade</li>
+				</ul>
+			</section>
+
+			<!-- Slide 7: T — Tone/Task -->
+			<section class="slide">
+				<h2>T — Tone/Task</h2>
+				<ul>
+					<li>Tonalidade e formato: técnico, didático, executivo, mentor</li>
+					<li>Tarefa final: “resuma”, “compare”, “gere código”, “sugira PR”</li>
+					<li>Ex.: “tom objetivo e pedagógico; entregue checklist”</li>
+				</ul>
+			</section>
+
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer class="cf-footer">
+		<div class="footer-text">Instrutor: <strong>Marlon Anesi</strong> </div>
+	</footer>
+
+	<script>
+		// Navegação por clique em qualquer região e por teclado
+		(function () {
+			const slides = Array.from(document.querySelectorAll('.slide'));
+			let current = 0;
+
+			function show(n) {
+				slides[current].classList.remove('active');
+				current = (n + slides.length) % slides.length;
+				slides[current].classList.add('active');
+			}
+
+			function next() { show(current + 1); }
+			function prev() { show(current - 1); }
+
+			document.addEventListener('click', next);
+
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'ArrowRight' || e.key === ' ') next();
+				if (e.key === 'ArrowLeft') prev();
+			});
+
+			// Garantir primeiro slide visível
+			show(0);
+		})();
+	</script>
+</body>
+</html>

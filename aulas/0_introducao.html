@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Amazon Q Developer | Introdução do Curso</title>
+	<link rel="stylesheet" href="style.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<style>
+		/* Global Styles */
+		body {
+			background: radial-gradient(circle at 20% 20%, #1a1f3b, #0e101f 80%);
+			font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+			min-height: 100vh;
+		}
+		
+		/* Header Glow Effects */
+		.cf-header .brand-logo {
+			filter: drop-shadow(0 0 8px rgba(255, 153, 0, 0.3));
+		}
+		
+		.camera-ring {
+			filter: drop-shadow(0 0 6px rgba(94, 101, 255, 0.2));
+		}
+		
+		/* Footer Styling */
+		.cf-footer {
+			background: linear-gradient(135deg, rgba(40,45,65,0.8), rgba(20,25,40,0.9));
+			backdrop-filter: blur(10px);
+			border-top: 1px solid rgba(94, 101, 255, 0.2);
+			color: #e0e0f0;
+		}
+		
+		.footer-text {
+			text-align: center;
+			padding: 1rem;
+			font-weight: 500;
+			letter-spacing: 0.5px;
+		}
+		
+		.footer-text strong {
+			background: linear-gradient(135deg, #5f5fff, #b347ff);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+		}
+		
+		/* Timeline Container */
+		.timeline-container {
+			padding: 2rem 1rem;
+			height: calc(100vh - 200px);
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+		
+		.timeline-title {
+			text-align: center;
+			margin-bottom: 4rem;
+			color: #ffffff;
+		}
+		
+		.timeline-title h1 {
+			font-size: 2.8rem;
+			margin-bottom: 0.5rem;
+			font-weight: 700;
+			letter-spacing: 0.5px;
+			background: linear-gradient(135deg, #5f5fff, #b347ff);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+		}
+		
+		.timeline-title h2 {
+			font-size: 1.2rem;
+			color: #b0b8c9;
+			font-weight: 400;
+			letter-spacing: 0.3px;
+		}
+		
+		/* Timeline Line */
+		.timeline {
+			position: relative;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin: 0 3rem;
+			padding: 3rem 0;
+			gap: 1.5rem; /* Espaçamento entre cards */
+		}
+		
+		.timeline::before {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: 2rem;
+			right: 2rem;
+			height: 2px;
+			background: linear-gradient(90deg, #5f5fff, #b347ff, #8a2be2);
+			border-radius: 1px;
+			z-index: 1;
+		}
+		
+		/* Timeline Items */
+		.timeline-item {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			z-index: 2;
+			flex: 0 1 140px; /* Largura fixa para espaçamento consistente */
+			cursor: pointer;
+			transition: all 0.4s ease;
+		}
+		
+		.timeline-item:hover {
+			transform: translateY(-12px) scale(1.08);
+			z-index: 10;
+		}
+		
+		.timeline-item:hover .timeline-content {
+			box-shadow: 0 0 40px rgba(94, 101, 255, 0.8), 0 16px 40px rgba(0,0,0,0.4);
+			border-color: rgba(94, 101, 255, 0.7);
+			background: linear-gradient(145deg, rgba(50,55,75,0.9), rgba(30,35,50,0.8));
+		}
+		
+		.timeline-item:hover .timeline-dot {
+			transform: scale(1.4);
+			box-shadow: 0 0 30px rgba(179, 71, 255, 1), 0 0 50px rgba(95, 95, 255, 0.6);
+		}
+		
+		.timeline-item:hover .timeline-badge {
+			transform: scale(1.15);
+			box-shadow: 0 8px 25px rgba(95, 95, 255, 0.9);
+		}
+		
+		.timeline-item:hover .timeline-icon {
+			transform: scale(1.2);
+			filter: brightness(1.3);
+		}
+		
+		.timeline-item:hover h3 {
+			color: #ffffff;
+			text-shadow: 0 0 10px rgba(94, 101, 255, 0.5);
+		}
+		
+		/* Timeline Dots */
+		.timeline-dot {
+			width: 24px;
+			height: 24px;
+			border-radius: 50%;
+			background: radial-gradient(circle, #b347ff 0%, #5f5fff 40%, rgba(95, 95, 255, 0.3) 70%);
+			border: none;
+			margin-bottom: 1.5rem;
+			position: relative;
+			transition: all 0.4s ease;
+		}
+		
+		/* Timeline Content Cards */
+		.timeline-content {
+			background: linear-gradient(145deg, rgba(40,45,65,0.7), rgba(20,25,40,0.5));
+			backdrop-filter: blur(6px);
+			border: 1px solid rgba(255,255,255,0.1);
+			color: #e0e0f0;
+			padding: 2.5rem 1rem 1.5rem 1rem;
+			border-radius: 1rem;
+			text-align: center;
+			box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+			min-height: 160px;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+			gap: 0.8rem;
+			transition: all 0.3s ease;
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.timeline-content::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 3px;
+			background: linear-gradient(90deg, #5f5fff, #b347ff);
+			border-radius: 1rem 1rem 0 0;
+		}
+		
+		/* Icons */
+		.timeline-icon {
+			font-size: 2rem;
+			margin-bottom: 0.5rem;
+			margin-top: 0.5rem;
+			opacity: 0.9;
+			transition: all 0.3s ease;
+		}
+		
+		/* Content Text */
+		.timeline-content h3 {
+			font-size: 0.9rem;
+			margin: 0;
+			color: #ffffff;
+			font-weight: 600;
+			letter-spacing: 0.5px;
+			transition: all 0.3s ease;
+		}
+		
+		.timeline-content p {
+			font-size: 0.7rem;
+			color: #b0b8c9;
+			line-height: 1.4;
+			margin: 0;
+			font-weight: 300;
+		}
+		
+		/* Badges */
+		.timeline-badge {
+			position: absolute;
+			top: 0.5rem;
+			left: 0.5rem;
+			background: linear-gradient(135deg, #5f5fff, #b347ff);
+			color: white;
+			font-size: 0.7rem;
+			padding: 0.4rem 0.8rem;
+			border-radius: 15px;
+			font-weight: 700;
+			letter-spacing: 0.3px;
+			box-shadow: 0 4px 15px rgba(95, 95, 255, 0.6);
+			border: 2px solid rgba(255, 255, 255, 0.4);
+			z-index: 10;
+			transition: all 0.3s ease;
+			text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+		}
+		
+		.timeline-item:hover .timeline-badge {
+			transform: scale(1.05);
+			box-shadow: 0 6px 20px rgba(95, 95, 255, 0.8);
+		}
+		
+		/* Active State */
+		.timeline-item.active .timeline-content,
+		.timeline-item:hover .timeline-content {
+			box-shadow: 0 0 12px rgba(94, 101, 255, 0.6), 0 8px 32px rgba(0,0,0,0.3);
+			border-color: rgba(94, 101, 255, 0.3);
+		}
+		
+		.timeline-item.active .timeline-dot,
+		.timeline-item:hover .timeline-dot {
+			transform: scale(1.2);
+			box-shadow: 0 0 20px rgba(179, 71, 255, 1), 0 0 35px rgba(95, 95, 255, 0.5);
+		}
+		
+		/* Responsive */
+		@media (max-width: 1200px) {
+			.timeline {
+				flex-wrap: wrap;
+				gap: 2rem;
+				margin: 0 1rem;
+				justify-content: center;
+			}
+			.timeline-item {
+				flex: 0 1 160px;
+			}
+			.timeline::before {
+				display: none;
+			}
+		}
+		
+		@media (max-width: 768px) {
+			.timeline-title h1 {
+				font-size: 2.2rem;
+			}
+			.timeline-content {
+				min-height: 140px;
+				padding: 2rem 0.8rem 1.2rem 0.8rem;
+			}
+			.timeline {
+				gap: 1.5rem;
+			}
+			.timeline-item {
+				flex: 0 1 140px;
+			}
+			.timeline-icon {
+				font-size: 1.8rem;
+			}
+		}
+	</style>
+</head>
+<body>
+	<!-- Header / Brand & Camera Ring -->
+	<header class="cf-header">
+		<img src="q.png" alt="Amazon Q Developer" class="brand-logo" />
+		
+		<div class="camera-area" aria-hidden="true">
+			<div class="camera-ring">
+				<div class="ring ring-1"></div>
+				<div class="ring ring-2"></div>
+				<div class="ring ring-3"></div>
+				<div class="ring ring-4"></div>
+				<div class="camera-center"></div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Main / Timeline -->
+	<main class="main">
+		<div class="timeline-container">
+			<div class="timeline-title">
+				<h1>Amazon Q Developer</h1>
+
+			</div>
+			
+			<div class="timeline">
+				<!-- Fundamentos -->
+				<div class="timeline-item" style="--item-index: 0">
+					<div class="timeline-dot"></div>
+					<div class="timeline-content">
+						<div class="timeline-badge">Início</div>
+						<div class="timeline-icon">🧠</div>
+						<h3>Conceitos Importantes</h3>
+						<p>GenAI, Context Window, PROMPT</p>
+					</div>
+				</div>
+				
+				<!-- Setup -->
+				<div class="timeline-item" style="--item-index: 1">
+					<div class="timeline-dot"></div>
+					<div class="timeline-content">
+						<div class="timeline-badge">Setup</div>
+						<div class="timeline-icon">⚙️</div>
+						<h3>Configuração Q</h3>
+						<p>Instalação e primeiros passos com Amazon Q Developer</p>
+					</div>
+				</div>
+				
+				<!-- Prática Inicial -->
+				<div class="timeline-item" style="--item-index: 2">
+					<div class="timeline-dot"></div>
+					<div class="timeline-content">
+						<div class="timeline-badge">Prática</div>
+						<div class="timeline-icon">🧩</div>
+						<h3>Overview Prático</h3>
+						<p>Primeiros comandos e funcionalidades essenciais</p>
+					</div>
+				</div>
+				
+				<!-- AWS + CDK -->
+				<div class="timeline-item" style="--item-index: 3">
+					<div class="timeline-dot"></div>
+					<div class="timeline-content">
+						<div class="timeline-badge">IaaC - AWS</div>
+						<div class="timeline-icon">☁️</div>
+						<h3>Migração para AWS</h3>
+						<p>Game criado migra para AWS com CDK e apoio do Q</p>
+					</div>
+				</div>
+				
+				<!-- Modernização -->
+				<div class="timeline-item" style="--item-index: 4">
+					<div class="timeline-dot"></div>
+					<div class="timeline-content">
+						<div class="timeline-badge">Modernização</div>
+						<div class="timeline-icon">🔧</div>
+						<h3>Modernização CRUD</h3>
+						<p>Transformando aplicações com Amazon Q</p>
+					</div>
+				</div>
+				
+				<!-- Kubernetes -->
+				<div class="timeline-item" style="--item-index: 5">
+					<div class="timeline-dot"></div>
+					<div class="timeline-content">
+						<div class="timeline-badge">K8s</div>
+						<div class="timeline-icon">🐳</div>
+						<h3>Kubernetes (Kind)</h3>
+						<p>Migração para orquestração avançada</p>
+					</div>
+				</div>
+				
+				<!-- Documentação -->
+				<div class="timeline-item" style="--item-index: 6">
+					<div class="timeline-dot"></div>
+					<div class="timeline-content">
+						<div class="timeline-badge">Docs</div>
+						<div class="timeline-icon">📄</div>
+						<h3>Documentação & Diagramas</h3>
+						<p>Gerando docs e arquiteturas automaticamente</p>
+					</div>
+				</div>
+				
+				<!-- Avançado -->
+				<div class="timeline-item" style="--item-index: 7">
+					<div class="timeline-dot"></div>
+					<div class="timeline-content">
+						<div class="timeline-badge">Pro</div>
+						<div class="timeline-icon">🚀</div>
+						<h3>Recursos Avançados</h3>
+						<p>Console AWS, personalizações e automações</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer class="cf-footer">
+		<div class="footer-text">Instrutor: <strong>Marlon Anesi</strong> </div>
+	</footer>
+
+	<script>
+		// No animations - static timeline
+		document.addEventListener('DOMContentLoaded', function() {
+			// Timeline is now completely static
+		});
+	</script>
+</body>
+</html>

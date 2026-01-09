@@ -1,0 +1,57 @@
+version: '3.8'
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb_crud
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+      MONGO_INITDB_DATABASE: crud_db
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - crud_network
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: backend_crud
+    restart: always
+    ports:
+      - "8003:8003"
+    environment:
+      - MONGO_HOST=mongodb
+      - MONGO_PORT=27017
+      - MONGO_USER=admin
+      - MONGO_PASSWORD=admin
+      - MONGO_DB=crud_db
+    depends_on:
+      - mongodb
+    networks:
+      - crud_network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: frontend_crud
+    restart: always
+    ports:
+      - "8503:8501"
+    environment:
+      - API_URL=http://backend:8003/api
+    depends_on:
+      - backend
+    networks:
+      - crud_network
+
+volumes:
+  mongodb_data:
+
+networks:
+  crud_network:
+    driver: bridge

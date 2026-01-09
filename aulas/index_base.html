@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Generative AI for DevOps | Base de Slides</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<!-- Header / Brand & Camera Ring -->
+	<header class="cf-header">
+		<img src="logo_cloudforall.png" alt="Generative AI for DevOps" class="brand-logo" />
+		
+		<div class="camera-area" aria-hidden="true">
+			<div class="camera-ring">
+				<div class="ring ring-1"></div>
+				<div class="ring ring-2"></div>
+				<div class="ring ring-3"></div>
+				<div class="ring ring-4"></div>
+				<div class="camera-center"></div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Main / Slides -->
+	<main class="main">
+		<div class="slides" id="slides">
+			<!-- Slide 1 -->
+			<section class="slide active">
+				<h1>Generative AI for DevOps</h1>
+				<p class="subtitle">Base moderna para apresentações no YouTube</p>
+			</section>
+
+			<!-- Slide 2 -->
+			<section class="slide">
+				<h2>Identidade Visual</h2>
+				<ul>
+					<li>Fundo dark texturizado</li>
+					<li>Detalhes e acentos em laranja</li>
+					<li>Badge com logo no canto superior esquerdo</li>
+					<li>Efeito circular girando no canto superior direito</li>
+				</ul>
+			</section>
+
+			<!-- Slide 3 -->
+			<section class="slide">
+				<h2>Navegação</h2>
+				<p>Clique em qualquer área para avançar o slide.</p>
+				<p>(Setas do teclado também funcionam.)</p>
+			</section>
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer class="cf-footer">
+		<div class="footer-text">Instrutor: <strong>Marlon Anesi</strong> </div>
+	</footer>
+
+	<script>
+		// Navegação por clique em qualquer região e por teclado
+		(function () {
+			const slides = Array.from(document.querySelectorAll('.slide'));
+			let current = 0;
+
+			function show(n) {
+				slides[current].classList.remove('active');
+				current = (n + slides.length) % slides.length;
+				slides[current].classList.add('active');
+			}
+
+			function next() { show(current + 1); }
+			function prev() { show(current - 1); }
+
+			document.addEventListener('click', next);
+
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'ArrowRight' || e.key === ' ') next();
+				if (e.key === 'ArrowLeft') prev();
+			});
+
+			// Garantir primeiro slide visível
+			show(0);
+		})();
+	</script>
+</body>
+</html>
